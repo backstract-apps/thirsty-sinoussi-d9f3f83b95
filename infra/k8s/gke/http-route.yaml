@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: thirsty-sinoussi-d9f3f83b95-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-west-1-backstractelb-9735a6-coll-b93e354787ea4eb590328b2d7d62efbb
+      backendRefs:
+        - name: thirsty-sinoussi-d9f3f83b95-srv
+          port: 80
